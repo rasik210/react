@@ -35,3 +35,5 @@ const data =
         ]
     }
 ];
+
+ReactDOM.render(React.createElement("h1", null, "Delicious Recipes"), document.getElementById("root"));

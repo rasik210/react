@@ -35,66 +35,32 @@ const data =
         ]
     }
 ];
-
-var targetDOMElement = document.getElementById("root");
+const cookingStepsTitle = "Cooking Instructions";
 var pageTitle = React.createElement("h1", {key: "pageTitle"}, "Delicious Recipes");
 
 // first recipe
 var recipe1Title = React.createElement("h2", {key: "r1title"}, data[0].name);
-var recipe1Ingredient1 = React.createElement("li", {key:0}, data[0].ingredients[0].name);
-var recipe1Ingredient2 = React.createElement("li", {key:1}, data[0].ingredients[1].name);
-var recipe1Ingredient3 = React.createElement("li", {key:2}, data[0].ingredients[2].name);
-var recipe1Ingredient4 = React.createElement("li", {key:3}, data[0].ingredients[3].name);
-var recipe1Ingredient5 = React.createElement("li", {key:4}, data[0].ingredients[4].name);
-var recipe1Ingredient6 = React.createElement("li", {key:5}, data[0].ingredients[5].name);
-
-var recipe1Ingredients = React.createElement("ul", {key:"r1ul"}, [recipe1Ingredient1,
-                                                            recipe1Ingredient2,
-                                                            recipe1Ingredient3,
-                                                            recipe1Ingredient4,
-                                                            recipe1Ingredient5,
-                                                            recipe1Ingredient6]);
-var recipe1InstructionsTitle = React.createElement("h2", {key: "r1Instruction"}, "Cooking Instructions");
-var recipe1Instruction1 = React.createElement("p", {key:0}, data[0].steps[0]);
-var recipe1Instruction2 = React.createElement("p", {key:1}, data[0].steps[1]);
-var recipe1Instruction3 = React.createElement("p", {key:2}, data[0].steps[2]);
-var recipe1Instruction4 = React.createElement("p", {key:3}, data[0].steps[3]);
-var recipe1Instruction5 = React.createElement("p", {key:4}, data[0].steps[4]);
-var recipe1Instruction6 = React.createElement("p", {key:5}, data[0].steps[5]);
+var ingredientList = data[0].ingredients.map((ingredient,index) => React.createElement("li", {key:index}, ingredient.name))
+var recipe1Ingredients = React.createElement("ul", {key:"r1ul"}, ingredientList);
+var recipe1StepsTitle = React.createElement("h2", {key: "r1Instruction"}, cookingStepsTitle);
+var recipe1Steps = data[0].steps.map((step,index) => React.createElement("p", {key:index}, step))
 
 // second recipe
-var recipe2Title = React.createElement("h2", {key: "r2title"}, "Fish Tacos");
-var recipe2Ingredient1 = React.createElement("li", {key:0}, data[1].ingredients[0].name);
-var recipe2Ingredient2 = React.createElement("li", {key:1}, data[1].ingredients[1].name);
-var recipe2Ingredient3 = React.createElement("li", {key:2}, data[1].ingredients[2].name);
-var recipe2Ingredient4 = React.createElement("li", {key:3}, data[1].ingredients[3].name);
-var recipe2Ingredient5 = React.createElement("li", {key:4}, data[1].ingredients[4].name);
+var recipe2Title = React.createElement("h2", {key: "r2title"}, data[1].name);
+ingredientList = data[1].ingredients.map((ingredient,index) => React.createElement("li", {key:index}, ingredient.name))
+var recipe2Ingredients = React.createElement("ul", {key:"r2ul"}, ingredientList);
+var recipe2StepsTitle = React.createElement("h2", {key: "r2Instruction"}, cookingStepsTitle);
+var recipe2Steps = data[1].steps.map((step,index) => React.createElement("p", {key:index}, step))
 
-var recipe2Ingredients = React.createElement("ul", {key:"r2ul"}, [recipe2Ingredient1,
-                                                            recipe2Ingredient2,
-                                                            recipe2Ingredient3,
-                                                            recipe2Ingredient4,
-                                                            recipe2Ingredient5]);
-var recipe2InstructionsTitle = React.createElement("h2", {key: "r2Instruction"}, "Cooking Instructions");
-var recipe2Instruction1 = React.createElement("p", {key:"r20"}, data[1].steps[0]);
-var recipe2Instruction2 = React.createElement("p", {key:"r21"}, data[1].steps[1]);
-var recipe2Instruction3 = React.createElement("p", {key:"r22"}, data[1].steps[2]);
-
-
+//update DOM
+var targetDOMElement = document.getElementById("root");
 ReactDOM.render([pageTitle, 
                 recipe1Title, 
                 recipe1Ingredients, 
-                recipe1InstructionsTitle,
-                recipe1Instruction1,
-                recipe1Instruction2,
-                recipe1Instruction3,
-                recipe1Instruction4,
-                recipe1Instruction5,
-                recipe1Instruction6,
+                recipe1StepsTitle,
+                ...recipe1Steps,
                 recipe2Title,
                 recipe2Ingredients,
-                recipe2InstructionsTitle,
-                recipe2Instruction1,
-                recipe2Instruction2,
-                recipe2Instruction3
+                recipe2StepsTitle,
+                ...recipe2Steps
                 ], targetDOMElement);

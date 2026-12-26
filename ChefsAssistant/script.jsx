@@ -1,4 +1,4 @@
-const data = 
+const recipeDataSource = 
 [
     {
         name: "Baked Salmon",
@@ -36,31 +36,19 @@ const data =
     }
 ];
 const cookingStepsTitle = "Cooking Instructions";
-var pageTitle = React.createElement("h1", {key: "pageTitle"}, "Delicious Recipes");
 
-// first recipe
-var recipe1Title = React.createElement("h2", {key: "r1title"}, data[0].name);
-var ingredientList = data[0].ingredients.map((ingredient,index) => React.createElement("li", {key:index}, ingredient.name))
-var recipe1Ingredients = React.createElement("ul", {key:"r1ul"}, ingredientList);
-var recipe1StepsTitle = React.createElement("h2", {key: "r1Instruction"}, cookingStepsTitle);
-var recipe1Steps = data[0].steps.map((step,index) => React.createElement("p", {key:index}, step))
-
-// second recipe
-var recipe2Title = React.createElement("h2", {key: "r2title"}, data[1].name);
-ingredientList = data[1].ingredients.map((ingredient,index) => React.createElement("li", {key:index}, ingredient.name))
-var recipe2Ingredients = React.createElement("ul", {key:"r2ul"}, ingredientList);
-var recipe2StepsTitle = React.createElement("h2", {key: "r2Instruction"}, cookingStepsTitle);
-var recipe2Steps = data[1].steps.map((step,index) => React.createElement("p", {key:index}, step))
+let pageTitle = React.createElement("h1", {key: "pageTitle"}, "Delicious Recipes");
+let recipes = [pageTitle];
+// iterate the UI's data source array
+recipeDataSource.forEach((element, index) => {
+    recipes.push(React.createElement("h2", {key: "h2title" + index}, element.name));
+    let ingredientList = element.ingredients.map((ingredient,indexLocal) => React.createElement("li", {key:indexLocal}, ingredient.name));
+    recipes.push(React.createElement("ul", {key: "ul" + index}, ingredientList))
+    recipes.push(React.createElement("h2", {key: "h2steps" + index}, cookingStepsTitle))
+    let recipeSteps = element.steps.map((step,indexLocal) => React.createElement("p", {key:`${index}-${indexLocal}`}, step))
+    recipes.push(...recipeSteps);
+})
 
 //update DOM
-var targetDOMElement = document.getElementById("root");
-ReactDOM.render([pageTitle, 
-                recipe1Title, 
-                recipe1Ingredients, 
-                recipe1StepsTitle,
-                ...recipe1Steps,
-                recipe2Title,
-                recipe2Ingredients,
-                recipe2StepsTitle,
-                ...recipe2Steps
-                ], targetDOMElement);
+let targetDOMElement = document.getElementById("root");
+ReactDOM.render(recipes, targetDOMElement);

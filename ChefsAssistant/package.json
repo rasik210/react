@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "babel script.jsx --out-file script.js && babel components/menu.jsx --out-file components/menu.js && babel components/recipe.jsx --out-file components/recipe.js"
   },
   "keywords": [],
   "author": "",

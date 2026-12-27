@@ -1,13 +1,18 @@
 function Recipe({name, ingredients, steps}) {
-        const cookingStepsTitle = "Cooking Instructions";
-        let recipeInstance = [];
-        recipeInstance.push(React.createElement("h2", {key: name + "-h2-title"}, name));
-        const ingredientList = ingredients.map((ingredient,index) => React.createElement("li", {key: name + "-li-" + index}, ingredient.name));
-        recipeInstance.push(React.createElement("ul", {key: name + "-ul"}, ingredientList));
-        recipeInstance.push(React.createElement("h2", {key: name + "-h2-steps"}, cookingStepsTitle));
-        const recipeSteps = steps.map((step, index) => React.createElement("p", {key:`${name}-p-${index}`}, step));
-        recipeInstance.push(...recipeSteps);
-        return recipeInstance;
+        return (
+            <>
+                <h2>{name}</h2>
+                <ul>
+                    {ingredients.map((ingredient, index) => (
+                        <li key={name + "-li-" + index}>{ingredient.name}</li>
+                    ))}
+                </ul>
+                <h2>Cooking Instructions</h2>
+                {steps.map((step, index) => (
+                    <p key={`${name}-p-${index}`}>{step}</p>
+                ))}
+            </>
+        );
 }
 
 export default Recipe;

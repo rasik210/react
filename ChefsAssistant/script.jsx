@@ -1,3 +1,29 @@
+// Menu component
+function Menu({title, recipeData}) {
+    const pageTitle = React.createElement("h1", {key: "pageTitle"}, title);
+    let recipes = [pageTitle];
+    // iterate the UI's data source array
+    recipeData.forEach((element, index) => {
+        recipes.push(<Recipe key= {"recipe-" + index} name={element.name} ingredients={element.ingredients} steps={element.steps} />);
+    })
+    return recipes;
+}
+
+// Recipe component
+function Recipe({name, ingredients, steps}) {
+        const cookingStepsTitle = "Cooking Instructions";
+        let recipeInstance = [];
+        recipeInstance.push(React.createElement("h2", {key: name + "-h2-title"}, name));
+        const ingredientList = ingredients.map((ingredient,index) => React.createElement("li", {key: name + "-li-" + index}, ingredient.name));
+        recipeInstance.push(React.createElement("ul", {key: name + "-ul"}, ingredientList));
+        recipeInstance.push(React.createElement("h2", {key: name + "-h2-steps"}, cookingStepsTitle));
+        const recipeSteps = steps.map((step, index) => React.createElement("p", {key:`${name}-p-${index}`}, step));
+        recipeInstance.push(...recipeSteps);
+        return recipeInstance;
+}
+
+
+// integration with HTML DOM
 const recipeDataSource = 
 [
     {
@@ -35,20 +61,9 @@ const recipeDataSource =
         ]
     }
 ];
-const cookingStepsTitle = "Cooking Instructions";
 
-let pageTitle = React.createElement("h1", {key: "pageTitle"}, "Delicious Recipes");
-let recipes = [pageTitle];
-// iterate the UI's data source array
-recipeDataSource.forEach((element, index) => {
-    recipes.push(React.createElement("h2", {key: "h2title" + index}, element.name));
-    let ingredientList = element.ingredients.map((ingredient,indexLocal) => React.createElement("li", {key:indexLocal}, ingredient.name));
-    recipes.push(React.createElement("ul", {key: "ul" + index}, ingredientList))
-    recipes.push(React.createElement("h2", {key: "h2steps" + index}, cookingStepsTitle))
-    let recipeSteps = element.steps.map((step,indexLocal) => React.createElement("p", {key:`${index}-${indexLocal}`}, step))
-    recipes.push(...recipeSteps);
-})
-
-//update DOM
+// update DOM
 let targetDOMElement = document.getElementById("root");
-ReactDOM.render(recipes, targetDOMElement);
+ReactDOM.render(
+    <Menu  title="Delicious Recipes" recipeData={recipeDataSource} />
+    , targetDOMElement);

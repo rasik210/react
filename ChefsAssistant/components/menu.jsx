@@ -2,8 +2,10 @@ import Recipe from './recipe.js'
 
 function Menu({title, recipeData}) {
     return (
-        <>
-            <h1>{title}</h1>
+        <article>
+            <header>
+                <h1>{title}</h1>
+            </header>
             {recipeData.map((element, index) => (
                 <Recipe 
                     key={"recipe-" + index} 
@@ -11,7 +13,7 @@ function Menu({title, recipeData}) {
                     ingredients={element.ingredients} 
                     steps={element.steps} />
             ))}
-        </>
+        </article>
     );
 }
 

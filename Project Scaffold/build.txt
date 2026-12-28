@@ -1,0 +1,11 @@
+1. Do not copy this file from the project scaffold into your project folder.
+2. Update the `name` key in `package.json`. The project name should not contain spaces.
+3. Update the `<title>` tag in `index.html`.
+4. Open a Node.js command prompt.
+5. Navigate to the project's root folder.
+6. Run `npm install`.
+7. Run `npm run watch`.
+8. Open `index.html` using Live Server.
+9. A blank white page should load with no warnings or errors in the browser's DevTools Console.
+10. If the project runs successfully, commit the scaffolded code files and the newly generated `package-lock.json` file to source control.
+11. You are now ready to start coding your new project.

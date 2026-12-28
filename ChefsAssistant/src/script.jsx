@@ -4,7 +4,7 @@ import Menu from './components/menu.js'
 const recipeDataSource = 
 [
     {
-        name: "Baked Salmon",
+        name: "Baked Salmon 1",
         ingredients: [
             { name: "Salmon", amount: 1, measurement: "l lb" },
             { name: "Pine Nuts", amount: 1, measurement: "cup" },

@@ -19,5 +19,10 @@
     "babel-loader": "^10.1.1",
     "webpack": "^5.114.5",
     "webpack-cli": "^8.0.0"
+  },
+  "dependencies": {
+    "react": "16.14.0",
+    "react-dom": "16.14.0",
+    "react-icons": "^5.7.0"
   }
 }

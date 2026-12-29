@@ -3,7 +3,8 @@
     [
       "@babel/preset-react",
       {
-        "runtime": "classic"
+        "runtime": "automatic",
+        "development": false
       }
     ]
   ]

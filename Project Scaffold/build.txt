@@ -7,6 +7,6 @@
 7. Run npm install.
 8. Run npm run watch.
 9. Open index.html using Live Server.
-10. A blank white page should load with no warnings or errors in the browser's DevTools Console.
+10. index.html page should load in the browser showing "Hello, World!" with no warnings or errors in the DevTools Console tab.
 11. If the project runs successfully, commit the scaffolded files and the newly generated package-lock.json file to source control.
 12. You are now ready to start coding your new project.

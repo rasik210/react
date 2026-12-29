@@ -1,3 +1,3 @@
 // update DOM
 const targetDOMElement = document.getElementById("root");
-ReactDOM.render(null, targetDOMElement);
+ReactDOM.render(<h1>Hello, World!</h1>, targetDOMElement);

@@ -1,11 +1,12 @@
-1. Do not copy this file from the project scaffold into your project folder.
-2. Update the `name` key in `package.json`. The project name should not contain spaces.
-3. Update the `<title>` tag in `index.html`.
-4. Open a Node.js command prompt.
-5. Navigate to the project's root folder.
-6. Run `npm install`.
-7. Run `npm run watch`.
-8. Open `index.html` using Live Server.
-9. A blank white page should load with no warnings or errors in the browser's DevTools Console.
-10. If the project runs successfully, commit the scaffolded code files and the newly generated `package-lock.json` file to source control.
-11. You are now ready to start coding your new project.
+1. Copy all files and folders from this folder to your project folder except this file (build.txt) that you are reading right now.
+2. Name your project folder using kebab case.
+3. Update the name key in package.json with the project name. The project name should not contain spaces.
+4. Update the <title> tag in index.html.
+5. Open a Node.js command prompt.
+6. Navigate to the project's root folder.
+7. Run npm install.
+8. Run npm run watch.
+9. Open index.html using Live Server.
+10. A blank white page should load with no warnings or errors in the browser's DevTools Console.
+11. If the project runs successfully, commit the scaffolded files and the newly generated package-lock.json file to source control.
+12. You are now ready to start coding your new project.

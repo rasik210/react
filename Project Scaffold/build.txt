@@ -1,6 +1,6 @@
 1. Copy all files and folders from this folder to your project folder except this file (build.txt) that you are reading right now.
 2. Name your project folder using kebab case.
-3. Update the name key in package.json with the project name. The project name should not contain spaces.
+3. Update the name key in package.json with the project name. The project name should also be in kebab case without spaces.
 4. Update the <title> tag in index.html.
 5. Open a Node.js command prompt.
 6. Navigate to the project's root folder.

@@ -10,5 +10,15 @@ export default function App() {
         setColors(newColors);
     }
     
-    return <ColorList colors={colors} onRemoveColor={removeColor} />;
+    function updateColorRating(id, rating) {
+        const newColors = colors.map(color => {
+            if (color.id === id) {
+                return { ...color, rating };
+            }
+            return color;
+        });
+        setColors(newColors);
+    }
+
+    return <ColorList colors={colors} onRemoveColor={removeColor} onRateColor={updateColorRating} />;
 }
